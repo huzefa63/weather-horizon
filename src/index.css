@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Parkinsans:wght@300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+    padding: 0;
+    margin: 0;
+    font-family: inter;
+    box-sizing: border-box;
+}
+
+@layer components {
+    .input {
+        @apply bg-[#2c3e50] rounded-md placeholder:text-[#9ca3af] box-border pl-[3.5rem]  py-3 outline-none  border border-transparent focus:border-blue-400 text-white tracking-widest;
+    }
+    .card{
+        @apply bg-[#2c3e50] w-[30%] rounded-2xl p-5 py-10 flex flex-col gap-4
+    }
+    .card button{
+        @apply hover:opacity-80 transition-all duration-300 w-full
+    }
+    .header{
+        @apply text-white uppercase tracking-widest text-xl
+    }
+    .month{
+        @apply text-lg text-stone-300
+    }
+    .dividers{
+        @apply flex justify-around items-center
+    }
+    .dividers p{
+        @apply text-white tracking-widest
+    }
+    .dividers hr{
+        @apply border w-[33%]
+    }
+    .features{
+        @apply   flex flex-col gap-4 text-xl text-white
+    }
+}
