@@ -26,16 +26,16 @@ function HomePage() {
             <div className="absolute top-0 left-0 w-full h-full bg-[#0000008e]"></div>
           {/* </div> */}
         </div>
-        <div className="absolute bottom-[10%] left-1/2 -translate-x-1/2  w-[70%] flex flex-col items-center gap-7">
+        <div className="absolute bottom-[10%] left-1/2 -translate-x-1/2  lg:w-[70%] w-[90%] flex flex-col items-center gap-7">
           <h1
-            className="text-4xl text-center flex flex-col gap-3 backdrop-blur-[1px] text-white font-semibold tracking-widest "
+            className="lg:text-4xl text-2xl text-center flex flex-col gap-3 backdrop-blur-[1px] text-white font-semibold tracking-widest "
             style={{ textShadow: "2px 2px 5px rgba(0, 0, 0, 0.5)" }}
           >
             "Bringing the Sky to Your Screen <br />{" "}
             <span>Real-Time Weather at Your Fingertips."</span>
           </h1>
           <NavLink to='/app'>
-            <button className="bg-blue-900 hover:bg-blue-950 transition-all duration-300 text-white text-2xl py-5 px-6 rounded-2xl tracking-widest">
+            <button className="bg-blue-900 hover:bg-blue-950 transition-all duration-300 text-white lg:text-2xl text-xl lg:py-5 lg:px-6 p-4 rounded-2xl tracking-widest">
               <i className="fa-solid fa-arrow-up-right-from-square"></i>{" "}
               Navigate To App
             </button>

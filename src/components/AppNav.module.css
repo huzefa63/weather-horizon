@@ -1,6 +1,8 @@
 .navLink{
     /* border: 1px solid white; */
-    padding: 10px 40px;
+    padding: 10px 0px;
+    width: 100%;
+    text-align: center;
     border-radius: 5px;
     /* margin-left: 20px; */
     transition: 0.3s all;
@@ -8,7 +10,8 @@
 }
 
 .active{
-    background-color: #111527;
+    background-color: #04d7fc6f;
+    /* background-color: #E4FBFF; */
     color: white;
 }
 .active i{

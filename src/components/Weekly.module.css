@@ -1,5 +1,5 @@
 .scroll::-webkit-scrollbar{
-    height: 15px;
+    height: 10px;
 }
 
 .scroll::-webkit-scrollbar-track{

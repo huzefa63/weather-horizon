@@ -14,7 +14,7 @@
 
 @layer components {
     .input {
-        @apply bg-[#2c3e50] rounded-md placeholder:text-[#9ca3af] box-border pl-[3.5rem]  py-3 outline-none  border border-transparent focus:border-blue-400 text-white tracking-widest;
+        @apply bg-[#2c3e50]/30 rounded-md placeholder:text-[#9ca3af] box-border pl-[3.5rem]  py-3 outline-none  border border-transparent focus:border-blue-400 text-white tracking-widest;
     }
     .card{
         @apply bg-[#2c3e50] w-[30%] rounded-2xl p-5 py-10 flex flex-col gap-4

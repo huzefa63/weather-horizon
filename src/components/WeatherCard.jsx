@@ -23,9 +23,9 @@ function WeatherCard({day,temp,icon,sunrise,sunset,date,index}) {
         // onClick={handleSubmit}
         className={`h-full border ${
           dayIndex === index
-            ? "bg-[#16263b] border-2 shadow-lg border-blue-400"
-            : "bg-[#18212f]"
-        }   border-[#1f2937] flex-shrink-0 w-[15.3%] pb-5 pt-3 hover:bg-[#1e2a3a] hover:cursor-pointer transition-all duration-300  rounded-lg  flex flex-col justify-between`}
+            ? "bg-[#16263b]/30 border-2 shadow-lg border-blue-400/40"
+            : "bg-[#18212f]/30"
+        }   border-[#1f2937] flex-shrink-0 lg:w-[15.3%] pb-6 pt-3 lg:px-0 px-5 hover:bg-[#1e2a3a]/60 hover:cursor-pointer transition-all duration-300  rounded-lg  flex flex-col justify-between`}
       >
         <h1 className="text-[1.2rem] border-b-2 text-[#e5e7eb] pb-2 border-b-[#9ca3af49] tracking-wider text-center mt-1 font-semibold">
           📅 {day}

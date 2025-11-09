@@ -129,19 +129,19 @@ function CityCard() {
     }
   }
   return (
-    <div className="text-base flex flex-col justify-between border border-[#1f2937] h-[40%] rounded-xl bg-[#1e293b] p-5 w-full  mt-5 shadow-lg">
+    <div className="text-base flex flex-col justify-between border border-[#1f2937] h-[40%] rounded-xl bg-[#1e293b]/30 p-5 lg:w-full w-[98%] mx-auto lg:mx-0  mt-5 shadow-lg">
       {/* Header Section */}
       <div className="flex items-center justify-between mb-">
         <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-wider text-white">
           <i className="fa-solid fa-location-dot text-[#4f46e5]"></i> {cityName}
         </h1>
-        <p className="text-lg text-gray-400">{weatherConditioner(weatherCode[dayIndex])}</p>
+        <p className="lg:text-lg text-gray-400">{weatherConditioner(weatherCode[dayIndex])}</p>
       </div>
 
       {/* Temperature Section */}
       <div className="flex items-center justify-between mb-">
-        <h2 className="text-7xl font-bold text-white">{dayIndex === 0 ? temp : ((tempMin[dayIndex] + tempMax[dayIndex])/2).toFixed(1)}°</h2>
-        <p className="text-8xl">{weatherEmoji(weatherCode[dayIndex])}</p>
+        <h2 className="lg:text-7xl text-6xl font-bold text-white">{dayIndex === 0 ? temp : ((tempMin[dayIndex] + tempMax[dayIndex])/2).toFixed(1)}°</h2>
+        <p className="lg:text-8xl text-7xl">{weatherEmoji(weatherCode[dayIndex])}</p>
       </div>
 
       {/* Sunrise & Sunset Section */}

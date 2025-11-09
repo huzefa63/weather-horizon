@@ -120,7 +120,7 @@ function Weekly() {
       {isError && <Error />}
       {!cityName && !isLoading && (
         
-          <StartSearch> <p className="text-3xl">🔍 Search Weather For Entire Week</p> </StartSearch>
+          <StartSearch> <p className="lg:text-3xl text-2xl">🔍 Search Weather For Entire Week</p> </StartSearch>
       )}
       {cityName && !isLoading && (
         <>

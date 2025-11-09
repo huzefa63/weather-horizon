@@ -3,12 +3,12 @@ import NavBar from "../components/NavBar"
 
 function AboutPage() {
     return (
-      <div className="h-screen bg-[#111527] flex flex-col items-center">
+      <div className="h-screen bg-[#111527] flex flex-col items-center overflow-auto">
         <NavBar />
-        <div className="flex-grow  flex flex-col justify-around">
+        <div className="flex-grow mt-5 lg:mt-0 mb-3 lg:mb-0 flex flex-col lg:justify-around">
           <div className="flex justify-center  ">
-            <h1 className="text-[#e5e7eb] shadow-2xl bg-[#18212f] rounded-xl p-3 mt- font-semibold w-[75%] tracking-widest text-center">
-              <span className="text-3xl">
+            <h1 className="text-[#e5e7eb] shadow-2xl bg-[#18212f] rounded-xl p-3 mt- font-semibold lg:w-[75%] w-[90%] tracking-widest text-center">
+              <span className="lg:text-3xl text-xl">
                 Welcome to{" "}
                 <span className="text-cyan-400">Weather Horizon</span>
               </span>
@@ -22,16 +22,16 @@ function AboutPage() {
               </span>
             </h1>
           </div>
-          <div className="flex justify-center mt-">
-            <div className=" py-2 px-16 bg-cyan-500 -skew-x-12">
-              <h1 className="text-white text-5xl tracking-widest skew-x-12">
+          <div className="flex justify-center mt-5">
+            <div className=" py-2 lg:px-16 px-10 bg-cyan-500 -skew-x-12">
+              <h1 className="text-white lg:text-5xl text-3xl tracking-widest skew-x-12">
                 Features
               </h1>
             </div>
           </div>
 
-          <div className="h-[50%] mt-8 flex justify-evenly">
-            <div className="shadow-2xl w-[30%] h-[310px] pt-3 pb-3 rounded-3xl  bg-[#18212f] flex flex-col items-center justify-center">
+          <div className="lg:h-[50%] mt-8 flex lg:flex-row flex-col lg:justify-evenly items-center gap-4 lg:gap-0">
+            <div className="shadow-2xl lg:w-[30%] w-[90%] lg:h-[310px] pt-3 pb-3 rounded-3xl  bg-[#18212f] flex flex-col items-center justify-center">
               <h1 className="text-cyan-400 text-3xl mt- tracking-widest">
                 ⏱ Real Time Updates{" "}
               </h1>
@@ -44,7 +44,7 @@ function AboutPage() {
                 fingertips.
               </p>
             </div>
-            <div className="shadow-2xl h-[310px] w-[30%] pt-3 pb-3 rounded-3xl bg-[#18212f] flex flex-col items-center justify-center">
+            <div className="shadow-2xl lg:h-[310px] lg:w-[30%] w-[90%] pt-3 pb-3 rounded-3xl bg-[#18212f] flex flex-col items-center justify-center">
               <h1 className="text-cyan-400 text-3xl mt-4 tracking-widest">
                 <i className="fa-solid fa-satellite-dish"></i> Forecasting
               </h1>
@@ -57,7 +57,7 @@ function AboutPage() {
                 scenario. So you can do what you want.
               </p>
             </div>
-            <div className="shadow-2xl w-[30%] h-[310px] pt-3 pb-3 rounded-3xl bg-[#18212f] flex flex-col items-center justify-center">
+            <div className="shadow-2xl lg:w-[30%] w-[90%] lg:h-[310px] pt-3 pb-3 rounded-3xl bg-[#18212f] flex flex-col items-center justify-center">
               <h1 className="text-cyan-400 text-3xl mt-4 tracking-widest">
                 <i className="fa-solid fa-circle-exclamation"></i> Weather
                 Alerts

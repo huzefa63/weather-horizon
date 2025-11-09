@@ -46,39 +46,96 @@ function LineGraph() {
 //  ];
 
   return (
-    <div className="bg-[#18212f] w-full h-[67.5%] pr-3 pt-3 border border-[#1f2937]  rounded-xl mt-5">
-      <h1 className="text-left text-2xl ml-4 mb-5 tracking-wider">Precipitation Chances 🌧️ in % </h1>
-      <ResponsiveContainer width="100%" height="90%">
-        <LineChart width={150} height={100} data={data} barCategoryGap={5} >
-          <CartesianGrid strokeDasharray="3 3" className="opacity-[50%]" />
-          <YAxis tick={{ fontSize: "15px" }} style={{ fill: "white" }} domain={[0,100]}/>
-          <XAxis
-            dataKey="name"
-            tick={{ fontSize: "12px", dy: 3 }}
-            interval={0}
-            style={{ fill: "white" }}
-          />
-          <Tooltip
-            contentStyle={{
-              backgroundColor: "#111527",
-              fontSize: "15px",
-              textAlign: "left",
-              letterSpacing: "1px",
-              border: "none",
-            }}
-            itemStyle={{ fontSize: "25px", color: "white" }}
-          />
-          <Line
-            dataKey="precipitation"
-            fill="#4f46e5"
-            radius={10}
-            activeBar={<Rectangle fill="pink" stroke="blue" />}
-          >
-            <LabelList dataKey='precepation' position='top' style={{fontSize:'15px',fill:'white'}} dy={-10}/>  
-          </Line>
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
+    <>
+      <div className="bg-[#18212f]/30 hidden lg:block lg:w-full lg:h-[67.5%] h-full pb-5 lg:pb-0 pr-3 pt-3 border border-[#1f2937]  rounded-xl mt-5">
+        <h1 className="text-left text-2xl ml-4 mb-5 tracking-wider">
+          Precipitation Chances 🌧️ in %{" "}
+        </h1>
+        <ResponsiveContainer width="100%" height="90%">
+          <LineChart width={150} height={100} data={data} barCategoryGap={5}>
+            <CartesianGrid strokeDasharray="3 3" className="opacity-[50%]" />
+            <YAxis
+              tick={{ fontSize: "15px" }}
+              style={{ fill: "white" }}
+              domain={[0, 100]}
+            />
+            <XAxis
+              dataKey="name"
+              tick={{ fontSize: "12px", dy: 3 }}
+              interval={0}
+              style={{ fill: "white" }}
+            />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#111527",
+                fontSize: "15px",
+                textAlign: "left",
+                letterSpacing: "1px",
+                border: "none",
+              }}
+              itemStyle={{ fontSize: "25px", color: "white" }}
+            />
+            <Line
+              dataKey="precipitation"
+              fill="#4f46e5"
+              radius={10}
+              activeBar={<Rectangle fill="pink" stroke="blue" />}
+            >
+              <LabelList
+                dataKey="precepation"
+                position="top"
+                style={{ fontSize: "15px", fill: "white" }}
+                dy={-10}
+              />
+            </Line>
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="bg-[#18212f]/30 lg:hidden block lg:w-full lg:h-[67.5%] h-full pb-5 lg:pb-0 pr-3 pt-3 border border-[#1f2937]  rounded-xl mt-5">
+        <h1 className="text-left text-2xl ml-4 mb-5 tracking-wider">
+          Precipitation Chances 🌧️ in %{" "}
+        </h1>
+        <ResponsiveContainer width="100%" height="90%">
+          <LineChart width={150} height={100} data={data} barCategoryGap={5}>
+            <CartesianGrid strokeDasharray="3 3" className="opacity-[50%]" />
+            <YAxis
+              tick={{ fontSize: "15px" }}
+              style={{ fill: "white" }}
+              domain={[0, 100]}
+            />
+            <XAxis
+              dataKey="name"
+              tick={{ fontSize: "12px", dy: 3 }}
+              interval={1}
+              style={{ fill: "white" }}
+            />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#111527",
+                fontSize: "15px",
+                textAlign: "left",
+                letterSpacing: "1px",
+                border: "none",
+              }}
+              itemStyle={{ fontSize: "25px", color: "white" }}
+            />
+            <Line
+              dataKey="precipitation"
+              fill="#4f46e5"
+              radius={10}
+              activeBar={<Rectangle fill="pink" stroke="blue" />}
+            >
+              <LabelList
+                dataKey="precepation"
+                position="top"
+                style={{ fontSize: "15px", fill: "white" }}
+                dy={-10}
+              />
+            </Line>
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </>
   );
 }
 

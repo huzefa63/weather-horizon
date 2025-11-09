@@ -1,11 +1,13 @@
 import { Outlet } from "react-router-dom"
 import AppNav from "../components/AppNav"
 import styles from './AppLayout.module.css'
+import boat from '../assets/bg-boat.jpg'
+
 function AppLayout() {
     return (
-        <div className="flex">
+        <div style={{backgroundImage:`url(${boat})`}} className="flex bg-cover">
             <AppNav />
-            <div className={`bg-[#111527] relative h-screen overflow-y-auto  flex-grow text-white text-5xl text-center ${styles.scroll}`}>
+            <div className={`bg-[#111527]/30 relative h-screen overflow-y-auto  flex-grow text-white text-5xl text-center ${styles.scroll}`}>
                 <Outlet />
             </div>
         </div>

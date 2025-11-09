@@ -165,7 +165,7 @@ async function getDataWithGeolocation(lat,lng){
       <button
         onClick={getGeoLocation}
         className="bg-amber-400 flex items-center gap-3 hover:bg-amber-500 transition-all duration-300 absolute 
-        bottom-10 tracking-widest left-[60%] z-[1000] py-3 px-5 rounded-xl text-2xl"
+        bottom-10 tracking-widest lg:left-[80%] left-[55%] z-[999] py-3 px-5 rounded-xl lg:text-2xl text-sm truncate"
       >
         <i className="fa-solid fa-location-crosshairs"></i> Get Weather
       </button>

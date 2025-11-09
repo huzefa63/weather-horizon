@@ -1,11 +1,14 @@
 import { useDispatch, useSelector } from "react-redux";
 import { airQualityLoaded, loaded, loading, setError, setValue, weatherLoaded } from "../redux/reducers/weatherSlice";
 import { useNavigate } from "react-router-dom";
+import MobileAppNav from "./MobileAppNav";
+import { useState } from "react";
 const api_key = '2017126ec1d3b987d80cb81e527e2337'
 function WeatherInfoNav() {
   const {cityName, dayIndex, userName, value} = useSelector(state=>state.weather);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [showMenu,setShowMenu] = useState(false);
  async function handleSubmit(e,value){
     e.preventDefault();
     try{
@@ -45,50 +48,57 @@ function WeatherInfoNav() {
     year: "numeric",
   });
     return (
-      <nav className="bg-[#18212f] text-left border border-[#1f2937] w-full h-[10%] flex text-lg items-center justify-between">
-        <div className="ml-3 flex-grow flex  w-[40%] ">
-          <p
-            className={`tracking-widest text-stone-200 text-[1rem] mt-1 flex flex-col `}
-          >
-            {" "}
-            <span className="ml-1">
-              <i className="fa-solid fa-location-dot mr-3 "></i>
-              {cityName || "location"}
-            </span>{" "}
-            <span className=" text-stone-300 ">
-              <span className="mr-1">📅</span>
-              {modifiedDate.replace(",", " ,")}
-            </span>
-          </p>
-        </div>
+      <>
+        <nav className="bg-[#18212f]/30 text-left border border-[#1f2937] w-full h-[10%] flex text-lg items-center justify-between">
+          <div className="ml-3 flex-grow lg:flex hidden  w-[40%] ">
+            <p
+              className={`tracking-widest text-stone-200 text-[1rem] mt-1 flex flex-col `}
+            >
+              {" "}
+              <span className="ml-1">
+                <i className="fa-solid fa-location-dot mr-3 "></i>
+                {cityName || "location"}
+              </span>{" "}
+              <span className=" text-stone-300 ">
+                <span className="mr-1">📅</span>
+                {modifiedDate.replace(",", " ,")}
+              </span>
+            </p>
+          </div>
+          <div className="flex lg:block lg:w-[60%] items-center gap-5">
+            <i className="fa-solid fa-bars ml-3 text-xl flex lg:hidden" onClick={()=>setShowMenu(true)}></i>
+            <form className="flex gap-3 px-2 lg:px-0 lg:w-full">
+              <div className="w-[70%] relative h-[80%]">
+                <input
+                  type="text"
+                  className="input lg:rounded-full rounded-xl w-full placeholder:text-sm pr-10 h-full transition-all duration-300"
+                  placeholder="Search for any place..."
+                  spellCheck="false"
+                  value={value}
+                  onChange={(e) =>
+                    dispatch(setValue({ value: e.target.value }))
+                  }
+                />
+                <i className="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2"></i>
+              </div>
+              <button
+                className="bg-blue-800 px-6 rounded-3xl transition-all duration-300 hover:bg-blue-900"
+                onClick={(e) => handleSubmit(e, value)}
+              >
+                Search
+              </button>
+            </form>
+          </div>
 
-        <form className="flex gap-3 w-[60%]">
-          <div className="w-[70%] relative h-[80%]">
-            <input
-              type="text"
-              className="input rounded-full w-full placeholder:text-sm pr-10 h-full transition-all duration-300"
-              placeholder="Search for any place..."
-              spellCheck="false"
-              value={value}
-              onChange={(e) => dispatch(setValue({ value: e.target.value }))}
-            />
-            <i className="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2"></i>
+          <div className="lg:flex hidden gap-3 items-center mr-5">
+            <div>
+              <i className="fa-solid fa-circle-user text-4xl"></i>
+            </div>
+            <p className="tracking-[3px] font-bold">{userName}</p>
           </div>
-          <button
-            className="bg-blue-800 px-6 rounded-3xl transition-all duration-300 hover:bg-blue-900"
-            onClick={(e) => handleSubmit(e, value)}
-          >
-            Search
-          </button>
-        </form>
-        
-        <div className="flex gap-3 items-center mr-5">
-          <div>
-            <i className="fa-solid fa-circle-user text-4xl"></i>
-          </div>
-          <p className="tracking-[3px] font-bold">{userName}</p>
-        </div>
-      </nav>
+        </nav>
+       { showMenu && <MobileAppNav setShowMenu={setShowMenu}/>}
+      </>
     );
 }
 export default WeatherInfoNav

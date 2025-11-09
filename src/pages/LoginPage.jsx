@@ -22,14 +22,14 @@ function LoginPage() {
       <div className="h-screen bg-[#111527] flex flex-col">
         <NavBar />
         <div className="flex-grow flex justify-center items-center">
-          <form onSubmit={handleSubmit} className="rounded-3xl  h-[90%] w-[50%] flex flex-col justify-evenly items-center bg-[#18212F]  ">
-            <div className="py-2 px-16 bg-cyan-500 -skew-x-12">
-              <header className="text-white skew-x-12 text-4xl tracking-widest">
+          <form onSubmit={handleSubmit} className="rounded-3xl gap-12 lg:gap-0 lg:h-[90%] py-16 lg:py-0 lg:w-[50%] w-[95%] flex flex-col lg:justify-evenly justify-center items-center bg-[#18212F]  ">
+            <div className="py-2 lg:px-16 px-10 bg-cyan-500 -skew-x-12">
+              <header className="text-white skew-x-12 lg:text-4xl text-2xl tracking-widest">
                 Create an account
               </header>
             </div>
             <div className="flex flex-col gap-3 ">
-              <div className="flex gap-3">
+              <div className="flex flex-col lg:flex-row gap-3">
                 <div className="w-[50%] relative">
                   <input required value={value} ref={ref} onChange={(e)=>setValue(e.target.value)} maxLength={10} type="text" placeholder="Name" className=" input" />
                   <i className="fa-solid fa-user absolute top-[50%] -translate-y-1/2 left-[1px] text-white bg-[#34495e] py-[1rem] px-[1rem] rounded-md "></i>

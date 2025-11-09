@@ -86,7 +86,7 @@ function CityInfoContainer() {
             {" "}
             <i className="fa-solid fa-wind text-[#e5e7eb]"></i> Air Quality{" "}
           </h1>
-          <h1 className="text-6xl tracking-widest">
+          <h1 className="lg:text-6xl text-4xl tracking-widest">
             {showAirQuality(airQuality,dayIndex) || '❓'}
           </h1>
           <p>{airQualityCategory(showAirQuality(airQuality,dayIndex))}</p>
@@ -96,7 +96,7 @@ function CityInfoContainer() {
           <h1 className="text-[#9ca3af]">
             <i className="fa-solid fa-fan text-[#e5e7eb]"></i> Wind Status
           </h1>
-          <h1 className="text-6xl tracking-widest flex items-end gap-1">
+          <h1 className="lg:text-6xl text-4xl tracking-widest flex items-end gap-1">
             {windSpeed[dayIndex * 24]}{" "}
             <span className=" text-lg mb-1">km/h</span>
           </h1>
@@ -108,14 +108,14 @@ function CityInfoContainer() {
           <h1 className="text-[#9ca3af]">
             <i className="fa-solid fa-eye text-[#e5e7eb]"></i> UV index
           </h1>
-          <h1 className="text-6xl tracking-widest flex items-end gap-1">
+          <h1 className="lg:text-6xl text-4xl tracking-widest flex items-end gap-1">
             {uvIndex[dayIndex * 24] ?? '❓'}
           </h1>
           <p>{uvIndexCategory(uvIndex[dayIndex * 24])}</p>
         </CityInfoCard>
         <CityInfoCard>
           <h1 className="text-[#9ca3af]">💧 Humidity</h1>
-          <h1 className="text-6xl tracking-widest flex items-end">
+          <h1 className="lg:text-6xl text-4xl tracking-widest flex items-end">
             {humidity[dayIndex * 24]} <span className=" text-2xl">%</span>
           </h1>
           <p>{humidityCategory(humidity[dayIndex * 24])}</p>
