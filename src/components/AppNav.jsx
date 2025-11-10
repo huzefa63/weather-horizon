@@ -76,7 +76,7 @@ function AppNav() {
               navigate("/");
               localStorage.setItem("name", "");
             }}
-            className="bg-red-500 w-[80%] text-center text-white font-bold py-2 px- rounded-lg shadow-md hover:bg-red-600 hover:-translate-y-1 transition transform duration-300"
+            className="bg-red-500 mb-5 w-[80%] text-center text-white font-bold py-2 px- rounded-lg shadow-md hover:bg-red-600 hover:-translate-y-1 transition transform duration-300"
           >
             <i className="fa-solid fa-arrow-right-from-bracket "></i>
             {/* Logout */}

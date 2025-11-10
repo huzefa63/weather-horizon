@@ -82,7 +82,7 @@ const pieColors = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
    
     return (
       <div className=" w-full h-1/2  mt-5 text-base flex lg:justify-around flex-col lg:flex-row">
-        <div className=" h-full w-[48%] hidden lg:block pb-5 border border-[#1f2937] bg-[#18212f]/30 rounded-lg ">
+        <div className=" h-full w-[48%] hidden lg:block pb-5 borde border-[#1f2937] bg-[#18212f]/50 rounded-lg ">
           <h1 className="text-xl text-[#9ca3af] mt-2 ml-5 tracking-widest">
             5 Days Air Quality Statistics <i className="fa-solid fa-wind"></i>
           </h1>
@@ -126,7 +126,7 @@ const pieColors = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
             />
           </PieChart>
         </div>
-        <div className=" h-full mx-auto w-[95%] lg:hidden block pb-5 border border-[#1f2937] bg-[#18212f]/30 rounded-lg ">
+        <div className=" h-full mx-auto w-[95%] lg:hidden block pb-5 borde border-[#1f2937] bg-[#18212f]/50 rounded-lg ">
           <h1 className="text-xl text-[#9ca3af] mt-2 ml-5 tracking-widest">
             5 Days Air Quality Statistics <i className="fa-solid fa-wind"></i>
           </h1>
@@ -170,7 +170,7 @@ const pieColors = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
             />
           </PieChart>
         </div>
-        <div className=" h-full hidden lg:block lg:w-[48%] w-[95%] lg:mx-0 mx-auto mt-5 lg:mt-0 pb-5 border pr-2 border-[#1f2937]  bg-[#18212f]/30 rounded-lg">
+        <div className=" h-full hidden lg:block lg:w-[48%] w-[95%] lg:mx-0 mx-auto mt-5 lg:mt-0 pb-5 borde pr-2 border-[#1f2937]  bg-[#18212f]/50 rounded-lg">
           <h1 className="text-xl text-[#9ca3af] mt-2 ml-5 tracking-widest">
             7 Days Temperature Statistics in degree 🌡️
           </h1>
@@ -229,7 +229,7 @@ const pieColors = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
             </LineChart>
           </ResponsiveContainer>
         </div>
-        <div className=" h-full lg:hidden block lg:w-[48%] w-[95%] lg:mx-0 mx-auto mt-5 lg:mt-0 pb-5 border pr-2 border-[#1f2937]  bg-[#18212f]/30 rounded-lg">
+        <div className=" h-full lg:hidden block lg:w-[48%] w-[95%] lg:mx-0 mx-auto mt-5 lg:mt-0 pb-5 border pr-2 border-[#1f2937]  bg-[#18212f]/50 rounded-lg">
           <h1 className="text-xl text-[#9ca3af] mt-2 ml-5 tracking-widest">
             7 Days Temperature Statistics in degree 🌡️
           </h1>

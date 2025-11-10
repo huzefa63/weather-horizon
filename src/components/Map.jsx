@@ -22,6 +22,68 @@ import LoaderScreen from './LoaderScreen'
 import Error from "./Error";
 import WeatherInfoNav from "./WeatherInfoNav";
 
+export async function getDataWithGeolocation(lat, lng, dispatch, navigate) {
+  // const date = new Date();
+  // const time = date.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+  // console.log(time);
+  try {
+    dispatch(loading());
+    const weatherRes = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m&hourly=precipitation_probability,,wind_speed_10m,relative_humidity_2m,temperature_2m&timezone=auto`
+    );
+
+    const airQualityRes = await fetch(
+      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&hourly=pm2_5,uv_index&timezone=auto`
+    );
+    const placeRes = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
+    );
+    const placeData = await placeRes.json();
+      const place =
+        placeData.address.suburb ||
+        placeData.address.village ||
+        placeData.address.town ||
+        placeData.address.city ||
+        placeData.address.state_district ||
+        placeData.address.county;
+
+console.log(place)
+    const weatherData = await weatherRes.json();
+    console.log('weatber',weatherData);
+
+    const airQualityData = await airQualityRes.json();
+    console.log(airQualityData);
+    dispatch(loaded({ cityName: place, lat: lat, lng: lng }));
+    dispatch(weatherLoaded({ weatherObject: weatherData }));
+    dispatch(airQualityLoaded({ airObject: airQualityData }));
+    navigate(`?search=${place}&lat=${lat}&lng=${lng}`, { replace: true });
+  } catch (err) {
+    console.error(err);
+  } finally {
+    console.log("finished");
+  }
+}
+export function getGeoLocation(dispatch,navigate) {
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        console.log('sucess')
+        getDataWithGeolocation(lat, lng, dispatch, navigate);
+      },
+      (error) => {
+        console.log(error);
+      },
+      { enableHighAccuracy: true }
+    );
+  } else {
+    alert(
+      "unable to get weather with your current location, please search for a place"
+    );
+  }
+}
+
 function Map() {
   const { lat, lng, cityName, value,  temp, isLoading, isError, dayIndex, weatherCode } = useSelector((state) => state.weather);
   // const [value,setValue] = useState('');
@@ -88,51 +150,7 @@ function Map() {
       return "Unknown weather condition";
     }
   }
-async function getDataWithGeolocation(lat,lng){
-    // const date = new Date();
-    // const time = date.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
-    // console.log(time);
-    try{
-      dispatch(loading());
-   const weatherRes = await fetch(
-     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m,wind_speed_10m,relative_humidity_2m,&hourly=precipitation_probability,temperature_2m&timezone=auto`
-   );
 
-   const airQualityRes = await fetch(
-     `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&current=uv_index&hourly=pm2_5&timezone=auto`
-   );
-
-   const weatherData = await weatherRes.json();
-   console.log(weatherData);
-
-   const airQualityData = await airQualityRes.json();
-   console.log(airQualityData);
-   dispatch(loaded({cityName:value,lat:lat,lng:lng}));
-   dispatch(weatherLoaded({weatherObject:weatherData}));
-   dispatch(airQualityLoaded({airObject:airQualityData}));
-   navigate(`?search=${value}&lat=${lat}&lng=${lng}`,{replace:true});
-  }
-    catch(err){
-      console.error(err)
-    }finally{
-      console.log('finished')
-    }
-
-  }
-  function getGeoLocation(){
-    if('geolocation' in navigator){
-      navigator.geolocation.getCurrentPosition((position)=>{
-      const lat = position.coords.latitude;
-      const lng = position.coords.longitude;
-      getDataWithGeolocation(lat,lng);
-    },(error)=> {
-      console.log(error);
-    },{enableHighAccuracy:true});
-  }
-  else{
-    alert('geolocation not supported in this browser');
-  }
-  }
 
   return (
     <div className={`h-screen relative `}>
@@ -163,7 +181,7 @@ async function getDataWithGeolocation(lat,lng){
         </MapContainer>
       </div>
       <button
-        onClick={getGeoLocation}
+        onClick={() => getGeoLocation(dispatch,navigate,value)}
         className="bg-amber-400 flex items-center gap-3 hover:bg-amber-500 transition-all duration-300 absolute 
         bottom-10 tracking-widest lg:left-[80%] left-[55%] z-[999] py-3 px-5 rounded-xl lg:text-2xl text-sm truncate"
       >
